@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Certificate - Tag Web</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #00b894;
+            --secondary: #4e54c8;
+            --bg-light: #f4f6fb;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-light);
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+        }
+
+        .certificate {
+            width: 100%;
+            max-width: 900px;
+            background:
+                linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
+            border: 6px solid transparent;
+            border-radius: 25px;
+            padding: 40px 35px;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .certificate::after {
+            content: "TAG WEB";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            font-weight: 800;
+            color: rgba(0, 0, 0, 0.05);
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        .sub-header {
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #777;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px;
+            color: var(--secondary);
+        }
+
+        .desc {
+            font-size: 17px;
+            color: var(--text-dark);
+        }
+
+        .student {
+            font-size: 52px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .score {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .grade {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 22px;
+            border-radius: 40px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 30px auto;
+            padding: 20px 0;
+            border-top: 1px dashed #ccc;
+            border-bottom: 1px dashed #ccc;
+            max-width: 700px;
+            flex-wrap: wrap;
+        }
+
+        .meta div {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .meta span {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .meta strong {
+            display: block;
+            margin-top: 5px;
+            font-size: 17px;
+        }
+
+        .signatures {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .sig {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .line {
+            height: 1px;
+            background: #333;
+            margin-bottom: 6px;
+        }
+
+        /* Dark mode */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #0f0f1a;
+            }
+
+            .certificate {
+                background:
+                    linear-gradient(#141423, #141423) padding-box,
+                    linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
+                color: #ecf0f1;
+            }
+
+            .desc,
+            .meta strong {
+                color: #ecf0f1;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width:600px) {
+            .title {
+                font-size: 32px;
+            }
+
+            .student {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="certificate">
+        <div class="sub-header">Tag Web Presents</div>
+        <div class="title">Certificate of Achievement</div>
+
+        <p class="desc">This certificate is proudly presented to</p>
+
+        <!-- ✅ ID FIX -->
+        <div class="student" id="cert-name">Student Name</div>
+
+        <p class="desc">for successfully completing the National Web Development Assessment</p>
+
+        <div class="score">
+            Final Score:
+            <span id="cert-score">0 / 50</span>
+            <div class="grade" id="cert-grade-pill">Grade: N/A</div>
+        </div>
+
+        <div class="meta">
+            <div>
+                <span>SUBJECT</span>
+                <strong>Web Development Fundamentals</strong>
+            </div>
+            <div>
+                <span>DATE</span>
+                <strong id="cert-date">----</strong>
+            </div>
+            <div>
+                <span>TIME</span>
+                <strong id="cert-time">----</strong>
+            </div>
+        </div>
+
+        <div class="signatures">
+            <div class="sig">
+                <div class="line"></div>
+                <strong>Tag Web Authority</strong><br>
+                <span>Verification Code: TW-<span id="cert-code">0000</span></span>
+            </div>
+            <div class="sig">
+                <div class="line"></div>
+                <strong>Hafiz Muhammad Adan</strong><br>
+                <span>Developer & Certifying Authority</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getQueryParams() {
+            const params = {};
+            const pairs = window.location.search.substring(1).split('&');
+            for (let p of pairs) {
+                if (!p) continue;
+                const [k, v] = p.split('=');
+                params[decodeURIComponent(k)] = decodeURIComponent(v || '').replace(/\+/g, ' ');
+            }
+            return params;
+        }
+
+        function displayCertificate() {
+            const d = getQueryParams();
+
+            document.getElementById('cert-name').innerText = d.name || 'Student Name';
+            document.getElementById('cert-score').innerText = `${d.score || 0} / ${d.total || 50}`;
+            document.getElementById('cert-date').innerText = d.date || 'N/A';
+            document.getElementById('cert-time').innerText = d.time || 'N/A';
+
+            const gradeEl = document.getElementById('cert-grade-pill');
+            const grade = (d.grade || 'N/A').toUpperCase();
+            gradeEl.innerText = `Grade: ${grade}`;
+
+            document.getElementById('cert-code').innerText =
+                `${d.score || 0}${Date.now().toString().slice(-4)}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', displayCertificate);
+    </script>
+
+</body>
+
+</html>

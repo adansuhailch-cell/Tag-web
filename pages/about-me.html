@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About the Developer | Tag Web</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #00b894;
+            --dark: #1e272e;
+            --light: #ffffff;
+            --bg: #f4f6fb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #eafaf6, #f4f6fb);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .card {
+            max-width: 900px;
+            width: 100%;
+            background: var(--light);
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary), #4e54c8);
+            opacity: 0.05;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 30px;
+            background: rgba(0, 184, 148, 0.15);
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #2d3436;
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        .intro {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 35px;
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .box {
+            background: #f9fafc;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: left;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+        }
+
+        .box h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .box p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Mobile Responsive */
+        @media(max-width:768px) {
+            .card {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .intro {
+                font-size: 16px;
+            }
+
+            .sections {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Theme Button */
+        .theme-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            border: none;
+            background: #eaeaea;
+            font-size: 20px;
+            padding: 10px 14px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Dark Mode */
+        body.dark {
+            background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+        }
+
+        body.dark .card {
+            background: #1e272e;
+            color: #f1f1f1;
+        }
+
+        body.dark h1 {
+            color: #ffffff;
+        }
+
+        body.dark .intro,
+        body.dark .box p {
+            color: #dcdcdc;
+        }
+
+        body.dark .box {
+            background: #2f3640;
+        }
+
+        body.dark .footer {
+            color: #aaa;
+        }
+
+        body.dark a {
+            color: #64ffda !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+
+        <div class="content">
+
+            <div class="badge">About the Developer of Tag-Web(Hafiz Adan Suhail chauhdhary)</div>
+
+            <h1>Built with <span>Dedication</span> & Passion</h1>
+
+            <p class="intro">
+                This website is not just a project —
+                it is the result of continuous learning, consistency, and hard work.
+                The goal behind building Tag Web is to help users
+                fall in love with coding and development.
+            </p>
+
+            <div class="sections">
+
+                <div class="box">
+                    <h3>Why Tag Web?</h3>
+                    <p>
+                        Tag Web was created to make coding simple and accessible.
+                        Every concept is presented in a clear, practical way
+                        so learners can understand and apply it easily.
+                    </p>
+                </div>
+
+                <div class="box">
+                    <h3>A Message from the Developer</h3>
+                    <p>
+                        I believe coding should not feel difficult or boring.
+                        With the right guidance and practice,
+                        anyone can learn and build amazing things.
+                    </p>
+                </div>
+
+                <div class="box">
+                    <h3>For Learners</h3>
+                    <p>
+                        If you are a beginner or feel confused at times,
+                        remember that every developer started from zero.
+                        Stay consistent, keep practicing, and trust the process.
+                    </p>
+                </div>
+
+                <div class="box">
+                    <h3>Future Vision</h3>
+                    <p>
+                        Tag Web will continue to grow with more tutorials,
+                        quizzes, certificates, and real-world projects
+                        to support your learning journey.
+                    </p>
+                </div>
+
+            </div>
+            <div class="box">
+                <h3>Thank you All</h3>
+                <p>
+                    Thank you to all users for visiting my site. I hope you enjoy this website and that it helps you in
+                    your coding
+                    journey. This platform is built to support and guide you in learning development. Goodbye, and see
+                    you next time
+                    with more helpful websites like this. 👋
+                </p>
+            </div>
+            <div class="box">
+                <a href="/index.html" style="color:black; text-decoration: none;">⬅ Back to Main Page</a>
+            </div>
+            <div class="footer">
+                © 2025 Tag Web — Built for learners, by a learner
+            </div>
+
+        </div>
+    </div>
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+            const btn = document.querySelector(".theme-btn");
+
+            if (document.body.classList.contains("dark")) {
+                btn.innerHTML = "☀️";
+            } else {
+                btn.innerHTML = "🌙";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
