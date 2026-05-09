@@ -690,9 +690,6 @@ window.addEventListener("scroll", () => {
         topBtn.style.display = "none";
     }
 });
-function toggleMenu() {
-  document.querySelector('.navbar').classList.toggle('active');
-}
 
 function toggleModalTheme() {
   document.getElementById("modal-content")

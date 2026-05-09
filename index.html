@@ -1,275 +1,401 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Tag Web — The ultimate HTML & CSS learning playground. Explore tags interactively with live code editors, quizzes, and examples." />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="icon" type="image/x-icon" href="/assets/tag web logo.png">
-    <title>Tag-Web</title>
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script>
+        (function () {
+            var t = localStorage.getItem("tagweb-theme") || "dark";
+            document.documentElement.setAttribute("data-theme", t);
+        })();
+    </script>
+    <link rel="icon" type="image/x-icon" href="/assets/tag web logo.png" />
+    <title>Tag Web — Ultimate HTML Playground</title>
 </head>
 
 <body>
+    <!-- ── Entry Splash Overlay ─────────────────────────── -->
     <div id="entry-overlay">
         <div class="entry-box">
-            <h1 style="color:#2C2F5E;">Ready to learn?</h1>
-            <p style= "color: #16a085; background-color: #1a1a2e;">If you're willing to learn something new, enter. Otherwise, head to Social media,enjoy and waste your
-                Time.</p>
+            <h1>Ready to learn? 🚀</h1>
+            <p>
+                If you're willing to learn something new, enter.<br />Otherwise, head
+                to social media and waste your time.
+            </p>
             <div class="entry-actions">
-                <button id="enter-btn">I'm willing — enter</button>
-                <button id="reject-btn" class="outline">No thanks — go to Social Media</button>
+                <button id="enter-btn">I'm willing — Enter ✅</button>
+                <button id="reject-btn" class="outline">
+                    No thanks — Social Media 📱
+                </button>
             </div>
         </div>
     </div>
 
+    <!-- ── Header ───────────────────────────────────────── -->
     <header>
         <h1>Ultimate HTML Playground</h1>
         <div class="logo">
-            <h1>Tag web</h1>
-
-            <img src="/assets/tag web logo.png" alt="Tag Web logo" class="dra-LOGO">
+            <img src="/assets/tag web logo.png" alt="Tag Web logo" class="dra-LOGO" />
             <span class="brand-wordmark">Tag Web</span>
-            </a>
         </div>
-        <nav>
-            <a href="#text">Text</a>
-            <a href="#links">Links</a>
-            <a href="#lists">Lists</a>
-            <a href="#forms">Forms</a>
-            <a href="#media">Media</a>
-            <a href="#Semantic Tags">Semantic Tags</a>
-            <a href="#tables">Tables</a>
-            <a href="#Other-tags">Other html:5 tags</a>
-            <a href="/pages/css-part.html">New CSS Tags</a>
-            <a href="/pages/colour-piker.html">🎨 Want to play with colors?</a>
-            <a href="/pages/test.html">📝Want to Join our Community!!</a>
-        </nav>
+        <!-- Theme Toggle Button -->
+        <!-- <button id="themeToggleBtn" aria-label="Toggle theme">
+            <span class="toggle-icon">☀️</span> Light
+        </button> -->
+
+        <button id="theme-switch">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3">
+                <path
+                    d="M480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Z" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3">
+                <path
+                    d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Z" />
+            </svg>
+        </button>
+        <div class="nav-container">
+            <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav class="navbar">
+                <ul class="nav-list">
+                    <li><a href="#text">Text</a></li>
+                    <li><a href="#links">Links</a></li>
+                    <li><a href="#lists">Lists</a></li>
+                    <li><a href="#forms">Forms</a></li>
+                    <li><a href="#media">Media</a></li>
+                    <li><a href="#Semantic Tags">Semantic Tags</a></li>
+                    <li><a href="#tables">Tables</a></li>
+                    <li><a href="#Other-tags">Other HTML5 Tags</a></li>
+                    <li><a href="/pages/css-part.html">CSS Tags</a></li>
+                    <li><a href="/pages/javascript-part.html">⚡ JavaScript</a></li>
+                    <li><a href="/pages/colour-piker.html">🌈 Color Picker</a></li>
+                    <li><a href="https://tag-web-digitaltest.netlify.app/">📝 Join Community</a></li>
+                </ul>
+            </nav>
+        </div>
         <div class="search-container">
-            <input type="text" id="searchBar" placeholder="Search tag..." onkeyup="searchTag()">
+            <input type="text" id="searchBar" placeholder="🔍 Search tag..." onkeyup="searchTag()"
+                aria-label="Search HTML tags" />
         </div>
     </header>
 
+    <!-- ── TEXT SECTION ─────────────────────────────────── -->
     <section id="text">
         <h2>Text Tags</h2>
-        <div class="tag-card" data-tag="!DOCTYPE" onclick="openModal('!doctype')">&lt;!doctype&gt;<span
-                class="tooltip">Click for more details</span></div>
-        <div class="tag-card" data-tag="h1" onclick="openModal('h1')">&lt;h1&gt; Heading <span class="tooltip">Click for
-                details</span>
+        <div class="tag-card" data-tag="!DOCTYPE" onclick="openModal('!doctype')">
+            &lt;!doctype&gt;<span class="tooltip">Click for more details</span>
         </div>
-
-        <div class="tag-card" data-tag="Paragraph" onclick="openModal('p')">&lt;p&gt; Paragraph <span
-                class="tooltip">Click
-                for details</span>
+        <div class="tag-card" data-tag="h1" onclick="openModal('h1')">
+            &lt;h1&gt; Heading<span class="tooltip">Click for details</span>
         </div>
-        <div class="tag-card" data-tag="bold" onclick="openModal('b')">&lt;b&gt; Bold <span class="tooltip">Click for
-                details</span></div>
-        <a href="/pages/text-tag.html"
-            style="display:block; margin-top:10px; color:#16a085; font-weight:bold; text-decoration:none;">
-            ➕ Click here to view and enjoy more tags
-        </a>
+        <div class="tag-card" data-tag="Paragraph" onclick="openModal('p')">
+            &lt;p&gt; Paragraph<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="bold" onclick="openModal('b')">
+            &lt;b&gt; Bold<span class="tooltip">Click for details</span>
+        </div>
+        <a href="/pages/text-tag.html" class="more-tags-link">➕ Click here to view and enjoy more tags</a>
     </section>
 
+    <!-- ── LINKS SECTION ────────────────────────────────── -->
     <section id="links">
         <h2>Link Tags</h2>
-        <div class="tag-card" data-tag="Anchor" onclick="openModal('a')">&lt;a&gt; <span class="tooltip">Click for
-                datails</span> Anchor Link
+        <div class="tag-card" data-tag="Anchor" onclick="openModal('a')">
+            &lt;a&gt; Anchor Link<span class="tooltip">Click for details</span>
         </div>
-        <div class="tag-card" data-tag="Navigation" onclick="openModal('nav')">&lt;nav&gt;<span class="tooltip">Click
-                for
-                details</span>
-            Navigation</div>
-        <div class="tag-card" data-tag="href" onclick="openModal('href')">&lt;href&gt;<span class="tooltip">Click for
-                details</span>
-            Hyperlink Reference</div>
-        <div class="tag-card" data-tag="target" onclick="openModal('target')">&lt;target&gt;<span class="tooltip">Click
-                for
-                details</span>
-            Used for specifying where to open the linked
-            document</div>
+        <div class="tag-card" data-tag="Navigation" onclick="openModal('nav')">
+            &lt;nav&gt; Navigation<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="href" onclick="openModal('href')">
+            &lt;href&gt; Hyperlink Reference<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="target" onclick="openModal('target')">
+            &lt;target&gt; Target Attribute<span class="tooltip">Click for details</span>
+        </div>
     </section>
 
+    <!-- ── LISTS SECTION ────────────────────────────────── -->
     <section id="lists">
         <h2>List Tags</h2>
-        <div class="tag-card" data-tag="ul" onclick="openModal('ul')">&lt;ul&gt;<span class="tooltip">Click for
-                details</span> Unordered
-            List</div>
-        <div class="tag-card" data-tag="ol" onclick="openModal('ol')">&lt;ol&gt;<span class="tooltip">Click for
-                details</span> Ordered
-            List</div>
-        <div class="tag-card" data-tag="li" onclick="openModal('li')">&lt;li&gt;<span class="tooltip">Click for
-                details</span> Lists item
+        <div class="tag-card" data-tag="ul" onclick="openModal('ul')">
+            &lt;ul&gt; Unordered List<span class="tooltip">Click for details</span>
         </div>
-        <div class="tag-card" data-tag="dl" onclick="openModal('dl')">&lt;dl&gt;<span class="tooltip"> Click for
-                details</span> Description List</div>
-        <div class="tag-card" data-tag="dt" onclick="openModal('dt')">&lt;dt&gt;<span class="tooltip"> Click for
-                details</span> Description Term</div>
-        <div class="tag-card" data-tag="dd" onclick="openModal('dd')">&lt;dd&gt;<span class="tooltip"> Click for
-                details</span> Description Definition</div>
+        <div class="tag-card" data-tag="ol" onclick="openModal('ol')">
+            &lt;ol&gt; Ordered List<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="li" onclick="openModal('li')">
+            &lt;li&gt; List Item<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="dl" onclick="openModal('dl')">
+            &lt;dl&gt; Description List<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="dt" onclick="openModal('dt')">
+            &lt;dt&gt; Description Term<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="dd" onclick="openModal('dd')">
+            &lt;dd&gt; Description Definition<span class="tooltip">Click for details</span>
+        </div>
     </section>
 
+    <!-- ── FORMS SECTION ────────────────────────────────── -->
     <section id="forms">
         <h2>Form Tags</h2>
-        <div class="tag-card" data-tag="form" onclick="openModal('form')">&lt;form&gt;<span class="tooltip">Click for
-                details</span> Form
+        <div class="tag-card" data-tag="form" onclick="openModal('form')">
+            &lt;form&gt; Form<span class="tooltip">Click for details</span>
         </div>
-        <div class="tag-card" data-tag="input" onclick="openModal('input')">&lt;input&gt;<span class="tooltip">Click for
-                details</span> Input
+        <div class="tag-card" data-tag="input" onclick="openModal('input')">
+            &lt;input&gt; Input<span class="tooltip">Click for details</span>
         </div>
-        <a href="/pages/form-tag.html"
-            style="display:block; margin-top:10px; color:#16a085; font-weight:bold; text-decoration:none;">
-            ➕ Click here to view and enjoy more tags
-        </a>
+        <a href="/pages/form-tag.html" class="more-tags-link">➕ Click here to view and enjoy more tags</a>
     </section>
 
+    <!-- ── MEDIA SECTION ────────────────────────────────── -->
     <section id="media">
         <h2>Media Tags</h2>
-        <div class="tag-card" data-tag="img" onclick="openModal('img')">&lt;img&gt;<span class="tooltip">Click for
-                details</span> Image
+        <div class="tag-card" data-tag="img" onclick="openModal('img')">
+            &lt;img&gt; Image<span class="tooltip">Click for details</span>
         </div>
-        <div class="tag-card" data-tag="audio" onclick="openModal('audio')">&lt;audio&gt;<span class="tooltip">Click for
-                details</span> Audio
+        <div class="tag-card" data-tag="audio" onclick="openModal('audio')">
+            &lt;audio&gt; Audio<span class="tooltip">Click for details</span>
         </div>
-        <a href="/pages/semantic-media.html"
-            style="display:block; margin-top:10px; color:#16a085; font-weight:bold; text-decoration:none;">
-            ➕ Click here to view and enjoy more tags
-        </a>
+        <a href="/pages/semantic-media.html" class="more-tags-link">➕ Click here to view and enjoy more tags</a>
     </section>
 
+    <!-- ── SEMANTIC TAGS SECTION ─────────────────────────── -->
     <section id="Semantic Tags">
-        <h2>Semantic Tags(modern HTML5)</h2>
-        <div class="tag-card" data-tag="header" onclick="openModal('header')">&lt;header&gt;<span class="tooltip">Click
-                for
-                details</span>
-            Header</div>
-        <div class="tag-card" data-tag="footer" onclick="openModal('footer')">&lt;footer&gt;<span class="tooltip">Click
-                for
-                details</span>
-            Footer</div>
-        <a href="/pages/semantic-media.html"
-            style="display:block; margin-top:10px; color:#16a085; font-weight:bold; text-decoration:none;">
-            ➕ Click here to view and enjoy more tags
-        </a>
+        <h2>Semantic Tags (HTML5)</h2>
+        <div class="tag-card" data-tag="header" onclick="openModal('header')">
+            &lt;header&gt; Header<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="footer" onclick="openModal('footer')">
+            &lt;footer&gt; Footer<span class="tooltip">Click for details</span>
+        </div>
+        <a href="/pages/semantic-media.html" class="more-tags-link">➕ Click here to view and enjoy more tags</a>
     </section>
 
+    <!-- ── TABLES SECTION ───────────────────────────────── -->
     <section id="tables">
         <h2>Table Tags</h2>
-        <div class="tag-card" data-tag="tables" onclick="openModal('table')">&lt;table&gt;<span class="tooltip">Click
-                for
-                details</span> Table
+        <div class="tag-card" data-tag="tables" onclick="openModal('table')">
+            &lt;table&gt; Table<span class="tooltip">Click for details</span>
         </div>
-        <div class="tag-card" data-tag="tr" onclick="openModal('tr')">&lt;tr&gt;<span class="tooltip">Click for
-                details</span> Table Row
+        <div class="tag-card" data-tag="tr" onclick="openModal('tr')">
+            &lt;tr&gt; Table Row<span class="tooltip">Click for details</span>
         </div>
-        <div class="tag-card" data-tag="td" onclick="openModal('td')">&lt;td&gt;<span class="tooltip">Click for
-                details</span> Table Data
-            Cell</div>
-        <div class="tag-card" data-tag="Table header" onclick="openModal('th')">&lt;th&gt;<span class="tooltip">Click
-                for
-                details</span> Table
-            Header Cell</div>
-        <div class="tag-card" data-tag="caption" onclick="openModal('caption')">&lt;caption&gt;<span
-                class="tooltip">Click
-                for details</span> Table Caption</div>
-        <div class="tag-card" data-tag="table body" onclick="openModal('tbody')">&lt;tbody&gt;<span
-                class="tooltip">Click
-                for
-                details</span> Table Body</div>
-        <div class="tag-card" data-tag="table foot" onclick="openModal('tfoot')">&lt;tfoot&gt;<span
-                class="tooltip">Click
-                for
-                details</span> Table Footer</div>
-        <div class="tag-card" data-tag="column group" onclick="openModal('colgroup')">&lt;colgroup&gt;<span
-                class="tooltip">Click for details</span> Column Group</div>
-        <div class="tag-card" data-tag="column" onclick="openModal('col')">&lt;col&gt;<span class="tooltip">Click for
-                details</span> Column</div>
+        <div class="tag-card" data-tag="td" onclick="openModal('td')">
+            &lt;td&gt; Table Data Cell<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="Table header" onclick="openModal('th')">
+            &lt;th&gt; Table Header Cell<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="caption" onclick="openModal('caption')">
+            &lt;caption&gt; Table Caption<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="table body" onclick="openModal('tbody')">
+            &lt;tbody&gt; Table Body<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="table foot" onclick="openModal('tfoot')">
+            &lt;tfoot&gt; Table Footer<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="column group" onclick="openModal('colgroup')">
+            &lt;colgroup&gt; Column Group<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="column" onclick="openModal('col')">
+            &lt;col&gt; Column<span class="tooltip">Click for details</span>
+        </div>
     </section>
 
+    <!-- ── OTHER HTML5 SECTION ──────────────────────────── -->
     <section id="Other-tags">
-        <h2>Other HTML:5 Tags</h2>
-        <div class="tag-card" data-tag="Citation" onclick="openModal('cite')">&lt;cite&gt;<span class="tooltip">Click
-                for
-                details</span> Citation</div>
-        <div class="tag-card" data-tag="inline quote" onclick="openModal('q')">&lt;q&gt;<span class="tooltip">Click for
-                details</span> Inline quote</div>
-        <div class="tag-card" data-tag="blockquote" onclick="openModal('blockquote')">&lt;blockquote&gt;<span
-                class="tooltip">Click for
-                details</span> Block quote
+        <h2>Other HTML5 Tags</h2>
+        <div class="tag-card" data-tag="Citation" onclick="openModal('cite')">
+            &lt;cite&gt; Citation<span class="tooltip">Click for details</span>
         </div>
-        <a href="/pages/other-tags.html"
-            style="display:block; margin-top:10px; color:#16a085; font-weight:bold; text-decoration:none;">
-            ➕ Click here to view and enjoy more tags
+        <div class="tag-card" data-tag="inline quote" onclick="openModal('q')">
+            &lt;q&gt; Inline Quote<span class="tooltip">Click for details</span>
+        </div>
+        <div class="tag-card" data-tag="blockquote" onclick="openModal('blockquote')">
+            &lt;blockquote&gt; Block Quote<span class="tooltip">Click for details</span>
+        </div>
+        <a href="/pages/other-tags.html" class="more-tags-link">➕ Click here to view and enjoy more tags</a>
+    </section>
+
+    <!-- ── LEARN JAVASCRIPT SECTION ─────────────────────── -->
+    <section id="javascript-tags" style="text-align: center">
+        <h2>Learn JavaScript <span style="color: #f59e0b">⚡</span></h2>
+        <p style="
+          color: var(--text-secondary);
+          max-width: 520px;
+          margin: 0 auto 20px;
+          font-size: 0.95rem;
+          line-height: 1.6;
+        ">
+            Master JavaScript from scratch — variables, functions, DOM, async/await
+            and more. Interactive cards, live code editor, and quizzes await you!
+        </p>
+        <div style="
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          justify-content: center;
+          margin-bottom: 20px;
+        ">
+            <span style="
+            background: rgba(245, 158, 11, 0.12);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+          ">⚡ 40+ Topics</span>
+            <span style="
+            background: rgba(16, 185, 129, 0.12);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+          ">▶ Live Code Runner</span>
+            <span style="
+            background: rgba(99, 102, 241, 0.12);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+          ">📝 Quizzes</span>
+            <span style="
+            background: rgba(236, 72, 153, 0.12);
+            color: #f472b6;
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+          ">🔀 Category Filters</span>
+        </div>
+        <a href="/pages/javascript-part.html" style="
+          display: inline-block;
+          background: linear-gradient(135deg, #f59e0b, #d97706);
+          color: #fff;
+          font-weight: 700;
+          font-size: 1rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition:
+            transform 0.2s,
+            box-shadow 0.2s;
+          box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+        " onmouseover="
+          this.style.transform = 'translateY(-2px)';
+          this.style.boxShadow = '0 8px 24px rgba(245,158,11,0.5)';
+        " onmouseout="
+          this.style.transform = '';
+          this.style.boxShadow = '0 4px 20px rgba(245,158,11,0.4)';
+        ">
+            ⚡ Start Learning JavaScript →
         </a>
     </section>
 
-    <div id="modal">
+    <!-- ── MODAL ────────────────────────────────────────── -->
+    <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div id="modal-content">
-            <span id="close-modal" onclick="closeModal()">&times;</span>
-            <button class="modal-toggle" onclick="toggleModalTheme()">🌙</button>
+            <span id="close-modal" onclick="closeModal()" role="button" aria-label="Close modal">&times;</span>
+            <button class="modal-toggle" onclick="toggleModalTheme()" aria-label="Toggle modal theme">
+                🌙 Theme
+            </button>
             <h3 id="modal-title">Tag Name</h3>
-            <p id="modal-history">History & Modern Use</p>
+            <p id="modal-history">History &amp; Modern Use</p>
 
             <h4>Example Code (Editable)</h4>
-            <textarea id="modal-editor"></textarea><br>
-            <button class="run-btn" onclick="runLiveCode()">Run Code</button>
-            <button class="copy-btn" onclick="copyCode()">Copy Code</button>
+            <textarea id="modal-editor" aria-label="Editable code example"></textarea><br />
+            <button class="run-btn" onclick="runLiveCode()">▶ Run Code</button>
+            <button class="copy-btn" onclick="copyCode()">📋 Copy Code</button>
 
-            <iframe id="live-preview"></iframe>
+            <iframe id="live-preview" title="Live code preview" sandbox="allow-scripts allow-same-origin"></iframe>
 
             <div class="quiz-section" id="quiz">
-                <h4>Quiz:</h4>
+                <h4>Quick Quiz:</h4>
                 <p id="quiz-question"></p>
-                <input type="text" id="quiz-answer" placeholder="Type your answer here">
-                <button class="quiz-btn" onclick="checkAnswer()">Check Answer</button>
-                <p id="quiz-feedback"></p>
+                <input type="text" id="quiz-answer" placeholder="Type your answer here" aria-label="Quiz answer" />
+                <button class="quiz-btn" onclick="checkAnswer()">
+                    Check Answer ✓
+                </button>
+                <p id="quiz-feedback" aria-live="polite"></p>
             </div>
         </div>
     </div>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
 
-            document.getElementById('entry-overlay').style.display = 'flex';
-        });
+    <!-- ── Scroll Buttons ───────────────────────────────── -->
+    <button id="scrollTopBtn" aria-label="Scroll to top"><i class="fa-solid fa-angles-up fa-bounce"></i></button>
+    <button id="scrollBottomBtn" aria-label="Scroll to bottom"><i class="fa-solid fa-angles-down fa-beat"></i></button>
 
-        document.getElementById('enter-btn').addEventListener('click', () => {
-
-            document.getElementById('entry-overlay').style.display = 'none';
-        });
-
-        document.getElementById('reject-btn').addEventListener('click', () => {
-            window.open('https://www.instagram.com/', '_blank');
-        });
-
-
-    </script>
-
-    <button id="scrollTopBtn">⬆</button>
-    <button id="scrollBottomBtn">⬇</button>
-    <script src="/js/tag-web.js"></script>
+    <!-- ── Footer ───────────────────────────────────────── -->
     <section>
-        <footer class="tag-card">
-            <p style="background-color: #1a1a2e; color: white;">🎨 Want to play with colors?
-                <a href="/pages/colour-piker.html" style="text-decoration: solid; color: #16a085;">Try my Color
-                    Picker</a>
-            </p>
-            <p style="background-color: #1a1a2e; color: white;">&copy; 2025 Tag Web. Built with ❤️ for web learners by "Hafiz Adan Suhail" 😎.</p>
-            <p style="background-color: #1a1a2e; color: white;"><a href="/pages/about-me.html" style="text-decoration: solid;color: #16a085;">About me..!!</a></p>
-            <p style="background-color: #1a1a2e; color: white;">Try our Tag Web National Test To join our whatsapp Community..! <a href="/pages/test.html" style="color: #16a085;">Try out 📝</a></p>
+        <footer>
             <div class="tag-card">
-                <img src="/assets/adan.png" alt="adan logo" class="DP">
+                <img src="/assets/adan.png" alt="Profile photo of Adan Suhail" class="DP" />
                 <h3>Adan Suhail</h3>
-                <p style="background-color: #1a1a2e;"><a href="https://wa.me/923074449331" target="_blank"><img src="/assets/whatsapp.jpg"
-                            alt="whatsapp-img" class="wa"></a>
-                    <a href="mailto:adansuahilch@gmail.com?subject=Hello%20There" target="_blank"><img
-                            src="/assets/gmail.png" alt="gmail" class="wa"></a>
-                    <a href="https://www.instagram.com/adansuhailch13/?__pwa=1#" target="_blank"><img
-                            src="/assets/instagram.png" alt="instagram" class="wa"></a>
-                </p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/adansuhailch13/?__pwa=1#" target="_blank" aria-label="Instagram"
+                        class="icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="http://www.youtube.com/@Hafizadanadansuhail" target="_blank" aria-label="YouTube"
+                        class="icon"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://github.com/adansuhailch-cell" target="_blank" aria-label="GitHub" class="icon"><i
+                            class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/hafiz-adan-suhail-2676a13b8/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BG6RcmMyDSFWK5rGHtB36Hw%3D%3D"
+                        target="_blank" aria-label="LinkedIn" class="icon"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://wa.me/923074449331?text=Hi%20Hafiz%20Adan%20Suhail%20i%20want%20to%20appreciate%20you%20and%20want%20a%20source%20code%20of%20%22...%22%20website"
+                        target="_blank" aria-label="whatsapp" class="icon"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
             </div>
+            <p>
+                🎨 Want to play with colors?
+                <a href="https://adandev.netlify.app/pages/colour-piker">Try my Color Picker</a>
+            </p>
+            <p>
+                📝 Take our Tag Web Test to join our WhatsApp Community!
+                <a href="https://tag-web-digitaltest.netlify.app/">Try it out</a>
+            </p>
+            <p><a href="https://adandev.netlify.app/">About me..!!</a></p>
+            <p>
+                &copy; 2025 Tag Web. Built with ❤️ for web learners by
+                <strong>Hafiz Adan Suhail</strong> 😎
+            </p>
         </footer>
     </section>
+
+    <!-- ── Scripts ──────────────────────────────────────── -->
+    <script>
+        // Entry overlay logic
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("entry-overlay").style.display = "flex";
+        });
+
+        document.getElementById("enter-btn").addEventListener("click", () => {
+            document.getElementById("entry-overlay").style.display = "none";
+        });
+
+        document.getElementById("reject-btn").addEventListener("click", () => {
+            window.open("https://www.instagram.com/", "_blank");
+        });
+    </script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/tag-web.js"></script>
 </body>
 
 </html>
